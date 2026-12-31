@@ -1,0 +1,17 @@
+# Cidade Batata — multiplayer por salas privadas
+
+## O que está incluído
+- `Cidade_Batata_Multiplayer.html`: jogo com tela de criar/entrar em sala, código de 6 caracteres, cópia, lista de jogadores, notificações e avatares remotos.
+- `server.js`: servidor WebSocket que cria códigos únicos, mantém salas isoladas, sincroniza posições e encerra salas vazias.
+- `package.json`: dependência do WebSocket.
+
+## Para funcionar pela internet (obrigatório)
+1. Publique esta pasta em um serviço que rode Node.js e aceite WebSocket, como Render ou Railway.
+2. O comando de inicialização é `npm start`. O serviço deve fornecer uma URL HTTPS/WSS pública.
+3. No HTML, altere `MULTIPLAYER_SERVER_URL` para o endereço WebSocket público, por exemplo `wss://SEU-SERVICO.onrender.com`.
+4. Hospede o HTML em um endereço HTTPS e abra-o em dois celulares com internet.
+
+**Importante:** o servidor não está hospedado por este pacote e a URL ainda está como placeholder. Até publicar o servidor e configurar a URL, o multiplayer não conecta. Não há jogadores falsos: os avatares são criados apenas a partir de conexões reais no servidor.
+
+## Limitação atual
+O servidor sincroniza jogadores e posições em tempo real. O mundo 3D estático é reproduzido pelo próprio HTML em cada dispositivo; estados de combate, inventário, veículos e destruição do cenário ainda não são compartilhados entre jogadores.
